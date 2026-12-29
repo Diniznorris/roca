@@ -1578,6 +1578,97 @@
       overflow: hidden;
       text-overflow: ellipsis;
     }
+
+    /* Cards individuais do Inventário Seco (v9.9) */
+    .inv-ref-card {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+      box-shadow: 0 1px 3px rgba(15, 41, 74, 0.06);
+    }
+    .inv-ref-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .inv-ref-card-title {
+      font-size: 13px;
+      font-weight: 900;
+      color: #0f294a;
+      letter-spacing: 0.2px;
+    }
+    .inv-ref-card-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    @media (max-width: 520px) {
+      .inv-ref-card-grid { grid-template-columns: 1fr; }
+    }
+    .inv-counter-box {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 8px;
+    }
+    .inv-stepper-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+    .inv-step-btn {
+      width: 36px;
+      height: 36px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      background: #f1f5f9;
+      color: #0f294a;
+      font-size: 18px;
+      font-weight: 900;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .inv-step-btn:active { background: #e2e8f0; }
+    .inv-step-input {
+      width: 100%;
+      height: 36px;
+      text-align: center;
+      font-size: 16px;
+      font-weight: 800;
+      color: #0f172a;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      background: #fff;
+    }
+    .inv-card-shortcuts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+    .inv-shortcut-pill {
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: #0f294a;
+      border-radius: 999px;
+      padding: 4px 8px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .inv-shortcut-pill:active {
+      background: #0f294a;
+      color: #fff;
+      border-color: #0f294a;
+    }
   </style>
 </head>
 <body>
@@ -2234,40 +2325,14 @@
             <label class="field-label">Selecionar Referências Rápidas (Pode escolher várias ao mesmo tempo)</label>
             <div id="invRefChips" class="quick-chips" style="margin-top:0"></div>
           </div>
+          <div id="invSelectedCards" style="margin-bottom:12px"></div>
 
-          <div class="grid-2" style="margin-bottom:12px">
-            <div>
-              <label for="invRefInput" class="field-label">Referência(s) Selecionada(s) (ou digite nova)</label>
-              <input type="text" id="invRefInput" class="text-input" list="invRefDatalist" placeholder="Toque acima ou digite..." />
-              <datalist id="invRefDatalist"></datalist>
-            </div>
-            <div class="grid-2" style="gap:6px">
-              <div>
-                <label for="invPolInput" class="field-label">Inspecionadas</label>
-                <input type="number" id="invPolInput" min="0" value="0" class="text-input" />
-              </div>
-              <div>
-                <label for="invNaoPolInput" class="field-label">Não Inspecionadas</label>
-                <input type="number" id="invNaoPolInput" min="0" value="0" class="text-input" />
-              </div>
-            </div>
+          <div style="display:flex;gap:8px;align-items:center;margin-bottom:12px">
+            <input type="text" id="invRefInput" class="text-input" list="invRefDatalist" placeholder="Ou digite uma nova referência..." style="flex:1" />
+            <datalist id="invRefDatalist"></datalist>
           </div>
 
-          <div class="stepper-panel" style="margin-bottom:12px">
-            <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px">
-              <span class="field-label" style="margin:0;margin-right:4px">Somar atalho em:</span>
-              <button type="button" class="btn-sm primary" id="invTargetInsp" data-inv-target="insp">Inspecionadas</button>
-              <button type="button" class="btn-sm" id="invTargetNaoInsp" data-inv-target="naoInsp">Não Inspecionadas</button>
-            </div>
-            <div class="quick-chips" style="margin-top:0">
-              <button type="button" class="chip-btn" data-inv-add="18">+18</button>
-              <button type="button" class="chip-btn" data-inv-add="12">+12</button>
-              <button type="button" class="chip-btn" data-inv-add="6">+6</button>
-              <button type="button" class="chip-btn" data-inv-add="1">+1</button>
-              <button type="button" class="btn-sm danger" id="btnInvUndo" style="margin-left:auto">Desfazer</button>
-            </div>
-          </div>
-          <button type="button" id="btnAddInvItem" class="btn-submit-main" style="margin-bottom:14px">+ SALVAR / ADICIONAR REFERÊNCIA</button>
+          <button type="button" id="btnAddInvItem" class="btn-submit-main" style="margin-bottom:14px">+ SALVAR / ADICIONAR REFERÊNCIAS</button>
           <div class="report-top-actions" style="margin-bottom:12px">
             <button type="button" id="btnInvCopyWpp" class="action-hero-btn btn-wpp"><span>💬 Copiar WhatsApp</span></button>
             <button type="button" id="btnInvGenImg" class="action-hero-btn btn-img"><span>📸 Gerar Imagem do Inventário</span></button>
@@ -2369,8 +2434,12 @@
       var KEY_MOLD_QUEUE   = 'roca_unif_mold_queue_v1';
       var KEY_SEED_11_12   = 'roca_unif_seed_11_12_turnoc_v1';
       var KEY_SEED_12_12_B = 'roca_unif_seed_12_12_539pcs_v1';
+      var KEY_INV_ITEMS    = 'roca_unif_inv_items_v1';
+      var KEY_INV_META     = 'roca_unif_inv_meta_v1';
 
       var memoryFallback = {};
+      var isWhatsAppWebView = /WhatsApp/i.test(navigator.userAgent || '');
+      var isInAppBrowser = isWhatsAppWebView || /FBAN|FBAV|Instagram|Line|wv/i.test(navigator.userAgent || '');
       var safeStorage = {
         getItem: function (key) {
           try {
@@ -2476,6 +2545,7 @@
       ];
       var invItems = [];
       var invSelectedRefs = [];
+      var invSelectedValues = {};
 
       var isSyncing = false;
       var syncTimer = null;
@@ -2571,6 +2641,24 @@
           var qMold = JSON.parse(safeStorage.getItem(KEY_MOLD_QUEUE) || '{}');
           if (qMold && typeof qMold === 'object' && !Array.isArray(qMold)) moldQueue = qMold;
         } catch (e) {}
+        try {
+          var savedInv = JSON.parse(safeStorage.getItem(KEY_INV_ITEMS) || '[]');
+          if (Array.isArray(savedInv)) invItems = savedInv;
+        } catch (e) {}
+        try {
+          var savedMeta = JSON.parse(safeStorage.getItem(KEY_INV_META) || 'null');
+          if (savedMeta && typeof savedMeta === 'object') {
+            window.__rocaInvMeta = savedMeta;
+          }
+        } catch (e) {}
+        try {
+          if (window.name && window.name.indexOf('_roca_wa_backup') !== -1) {
+            var bk = JSON.parse(window.name);
+            if (bk && bk._roca_wa_backup && Array.isArray(bk.invItems) && bk.invItems.length > 0 && invItems.length === 0) {
+              invItems = bk.invItems;
+            }
+          }
+        } catch (e) {}
       }
 
       function persistAllLocalState() {
@@ -2578,6 +2666,25 @@
         safeStorage.setItem(KEY_INSP_QUEUE, JSON.stringify(inspQueue));
         safeStorage.setItem(KEY_MOLD_STORE, JSON.stringify(moldStore));
         safeStorage.setItem(KEY_MOLD_QUEUE, JSON.stringify(moldQueue));
+        safeStorage.setItem(KEY_INV_ITEMS, JSON.stringify(invItems));
+        try {
+          var dEl = document.getElementById('invDateInput');
+          var sEl = document.getElementById('invShiftSelect');
+          safeStorage.setItem(KEY_INV_META, JSON.stringify({
+            data: dEl ? dEl.value : '2026-12-15',
+            turno: sEl ? sEl.value : 'C',
+            updatedAt: Date.now()
+          }));
+        } catch (e) {}
+        try {
+          if (isInAppBrowser) {
+            window.name = JSON.stringify({
+              _roca_wa_backup: true,
+              invItems: invItems,
+              lastUsedShift: lastUsedShift
+            });
+          }
+        } catch (e) {}
       }
 
       function seedHistoricalRecords11And12() {
@@ -2722,12 +2829,17 @@
               fetchWithTimeout(FIREBASE_BASE_URL + '/moldes_parados.json', { cache: 'no-store' }, 8000).then(function (r) {
                 if (!r.ok) throw new Error('HTTP ' + r.status);
                 return r.json();
-              })
+              }),
+              fetchWithTimeout(FIREBASE_BASE_URL + '/inventario_seco.json', { cache: 'no-store' }, 8000).then(function (r) {
+                if (!r.ok) throw new Error('HTTP ' + r.status);
+                return r.json();
+              }).catch(function () { return null; })
             ]);
           })
           .then(function (results) {
             var remoteInsp = results[0];
             var remoteMold = results[1];
+            var remoteInv  = results[2];
             var changed = false;
 
             var mergedInsp = {};
@@ -2758,6 +2870,19 @@
             if (JSON.stringify(moldStore) !== JSON.stringify(mergedMold)) {
               moldStore = mergedMold;
               changed = true;
+            }
+
+            if (remoteInv && Array.isArray(remoteInv.items)) {
+              var remoteTs = Number(remoteInv.updatedAt) || 0;
+              var localMeta = null;
+              try { localMeta = JSON.parse(safeStorage.getItem(KEY_INV_META) || 'null'); } catch (e) {}
+              var localTs = localMeta ? (Number(localMeta.updatedAt) || 0) : 0;
+              if (remoteTs > localTs || (invItems.length === 0 && remoteInv.items.length > 0)) {
+                invItems = remoteInv.items;
+                if (remoteInv.data && document.getElementById('invDateInput')) document.getElementById('invDateInput').value = remoteInv.data;
+                if (remoteInv.turno && document.getElementById('invShiftSelect')) document.getElementById('invShiftSelect').value = remoteInv.turno;
+                changed = true;
+              }
             }
 
             if (changed) {
@@ -2953,7 +3078,7 @@
           byFund[fKey].rachado += rach; byFund[fKey].quebra += queb; byFund[fKey].totalDef += def;
         });
 
-        var totalDefeitos = totalAR + totalBR + totalDR + totalFA + totalRachado + totalQuebra;
+        var totalDefeitos = totalAR + totalBR + totalDR + totalFA + totalFaPoco + totalFaArgola + totalFaBase + totalFaFrente + totalOR + totalFD + totalRachado + totalQuebra;
         var taxaGeral = totalPecas > 0 ? (totalDefeitos / totalPecas) * 100 : 0;
 
         var fundidorList = Object.keys(byFund).map(function (k) {
@@ -2975,6 +3100,25 @@
         };
       }
 
+      function getFundidorTopDefect(f) {
+        var pairs = [
+          { code: 'AR', val: Number(f.ar) || 0 },
+          { code: 'BR', val: Number(f.br) || 0 },
+          { code: 'DR', val: Number(f.dr) || 0 },
+          { code: 'FA', val: Number(f.fa) || 0 },
+          { code: 'FA Poço', val: Number(f.faPoco) || 0 },
+          { code: 'FA Argola', val: Number(f.faArgola) || 0 },
+          { code: 'FA Base', val: Number(f.faBase) || 0 },
+          { code: 'FA Frente', val: Number(f.faFrente) || 0 },
+          { code: 'FD', val: Number(f.fd) || 0 },
+          { code: 'OR', val: Number(f.orDef) || 0 },
+          { code: 'Rachado', val: Number(f.rachado) || 0 },
+          { code: 'Quebra', val: Number(f.quebra) || 0 }
+        ];
+        pairs.sort(function (a, b) { return b.val - a.val; });
+        return pairs[0];
+      }
+
       function buildInspAttentionPoints(list, stats) {
         var periodLbl = formatPeriodLabel();
         var shiftLbl = globalShift === 'ALL' ? 'TODOS OS TURNOS (A, B, C)' : 'TURNO ' + globalShift;
@@ -2982,11 +3126,12 @@
           return ['Período: ' + periodLbl + ' • ' + shiftLbl + ' — Sem lançamentos registrados.'];
         }
         var bullets = ['Período: ' + periodLbl + ' • ' + shiftLbl + ' (' + list.length + (list.length === 1 ? ' carrinho).' : ' carrinhos).')];
-        var top3 = stats.fundidorList.filter(function (f) { return f.totalDef > 0; }).slice(0, 3);
-        if (top3.length > 0) {
-          bullets.push('Maiores índices de defeitos:');
-          top3.forEach(function (f, i) {
-            bullets.push((i + 1) + 'º FUD ' + f.fundidor + ' (' + formatPct(f.taxa) + ') — ' + f.totalDef + '/' + f.pecas + ' defeitos');
+        var withDef = stats.fundidorList.filter(function (f) { return f.totalDef > 0; });
+        if (withDef.length > 0) {
+          bullets.push('Fechamento — maior defeito por fundidor:');
+          withDef.forEach(function (f) {
+            var top = getFundidorTopDefect(f);
+            bullets.push('Fundidor ' + f.fundidor + ' — maior defeito: ' + top.code + ' (' + top.val + ' peças) • ' + formatPct(f.taxa));
           });
         }
         if (stats.totalRachado > 0 || stats.totalQuebra > 0) {
@@ -3097,6 +3242,12 @@
           if (r.br > 0) chips.push('<span class="def-chip sp-br">BR: ' + r.br + '</span>');
           if (r.dr > 0) chips.push('<span class="def-chip sp-dr">DR: ' + r.dr + '</span>');
           if (r.fa > 0) chips.push('<span class="def-chip sp-fa">FA: ' + r.fa + '</span>');
+          if (r.faPoco > 0) chips.push('<span class="def-chip sp-fa">FA Poço: ' + r.faPoco + '</span>');
+          if (r.faArgola > 0) chips.push('<span class="def-chip sp-fa">FA Argola: ' + r.faArgola + '</span>');
+          if (r.faBase > 0) chips.push('<span class="def-chip sp-fa">FA Base: ' + r.faBase + '</span>');
+          if (r.faFrente > 0) chips.push('<span class="def-chip sp-fa">FA Frente: ' + r.faFrente + '</span>');
+          if (r.fd > 0) chips.push('<span class="def-chip sp-fa">FD: ' + r.fd + '</span>');
+          if (r.orDef > 0) chips.push('<span class="def-chip sp-ar">OR: ' + r.orDef + '</span>');
           if (r.rachado > 0) chips.push('<span class="def-chip sp-rach">Rachado: ' + r.rachado + '</span>');
           if (r.quebra > 0) chips.push('<span class="def-chip sp-queb">Quebra: ' + r.quebra + '</span>');
           if (chips.length === 0) chips.push('<span class="def-chip rate-low">0 defeitos</span>');
@@ -3320,6 +3471,55 @@
         bNao.classList.toggle('primary', invTarget === 'naoInsp');
       }
 
+      function renderInvSelectedCards() {
+        var box = document.getElementById('invSelectedCards');
+        if (!box) return;
+        if (!invSelectedRefs || invSelectedRefs.length === 0) {
+          box.innerHTML = '';
+          return;
+        }
+        var shortcuts = [6, 18, 32, 36, 42, 96];
+        box.innerHTML = '<label class="field-label" style="margin-bottom:6px">REFERÊNCIAS SELECIONADAS (Cards Individuais)</label>' +
+          invSelectedRefs.map(function (r) {
+            var safeR = String(r).replace(/"/g, '&quot;');
+            var v = invSelectedValues[r] || { polidas: 0, naoPolidas: 0 };
+            var scPol = shortcuts.map(function (n) {
+              return '<button type="button" class="inv-shortcut-pill" data-inv-card-add="' + n + '" data-inv-card-ref="' + safeR + '" data-inv-card-field="polidas">+' + n + '</button>';
+            }).join('');
+            var scNao = shortcuts.map(function (n) {
+              return '<button type="button" class="inv-shortcut-pill" data-inv-card-add="' + n + '" data-inv-card-ref="' + safeR + '" data-inv-card-field="naoPolidas">+' + n + '</button>';
+            }).join('');
+            return (
+              '<div class="inv-ref-card">' +
+                '<div class="inv-ref-card-header">' +
+                  '<span class="inv-ref-card-title">' + r + '</span>' +
+                  '<button type="button" class="btn-sm danger" data-inv-select-ref="' + safeR + '">Remover</button>' +
+                '</div>' +
+                '<div class="inv-ref-card-grid">' +
+                  '<div class="inv-counter-box">' +
+                    '<label class="field-label" style="margin-bottom:4px">INSPECIONADAS</label>' +
+                    '<div class="inv-stepper-row">' +
+                      '<button type="button" class="inv-step-btn" data-inv-card-step="-1" data-inv-card-ref="' + safeR + '" data-inv-card-field="polidas">−</button>' +
+                      '<input type="number" min="0" inputmode="numeric" value="' + (v.polidas || 0) + '" class="inv-step-input" data-inv-card-input="1" data-inv-card-ref="' + safeR + '" data-inv-card-field="polidas" />' +
+                      '<button type="button" class="inv-step-btn" data-inv-card-step="1" data-inv-card-ref="' + safeR + '" data-inv-card-field="polidas">+</button>' +
+                    '</div>' +
+                    '<div class="inv-card-shortcuts">' + scPol + '</div>' +
+                  '</div>' +
+                  '<div class="inv-counter-box">' +
+                    '<label class="field-label" style="margin-bottom:4px">NÃO INSPECIONADAS</label>' +
+                    '<div class="inv-stepper-row">' +
+                      '<button type="button" class="inv-step-btn" data-inv-card-step="-1" data-inv-card-ref="' + safeR + '" data-inv-card-field="naoPolidas">−</button>' +
+                      '<input type="number" min="0" inputmode="numeric" value="' + (v.naoPolidas || 0) + '" class="inv-step-input" data-inv-card-input="1" data-inv-card-ref="' + safeR + '" data-inv-card-field="naoPolidas" />' +
+                      '<button type="button" class="inv-step-btn" data-inv-card-step="1" data-inv-card-ref="' + safeR + '" data-inv-card-field="naoPolidas">+</button>' +
+                    '</div>' +
+                    '<div class="inv-card-shortcuts">' + scNao + '</div>' +
+                  '</div>' +
+                '</div>' +
+              '</div>'
+            );
+          }).join('');
+      }
+
       function renderInvRefChips() {
         var chipsEl = document.getElementById('invRefChips');
         var dlEl = document.getElementById('invRefDatalist');
@@ -3345,6 +3545,7 @@
       function renderInventarioModule() {
         updateInvTargetButtons();
         renderInvRefChips();
+        renderInvSelectedCards();
         var pol = 0, naoPol = 0;
         invItems.forEach(function (it) { pol += Number(it.polidas) || 0; naoPol += Number(it.naoPolidas) || 0; });
         var tot = pol + naoPol;
@@ -3475,11 +3676,20 @@
       function copyInspWhatsApp() {
         var list = getInspFilteredRecords();
         var stats = computeInspSummary(list);
-        var text = '*INSPEÇÃO FINAL - ' + formatPeriodLabel() + '*\n*' +
-          (globalShift === 'ALL' ? 'TODOS OS TURNOS (A, B, C)' : 'TURNO ' + globalShift) + '* • _Roca Brasil_\n\n' +
-          '📦 *Volume Total:* ' + stats.totalPecas + ' peças\n' +
-          '⚠️ *Total Defeitos:* ' + stats.totalDefeitos + ' (*' + formatPct(stats.taxaGeral) + '*)\n';
-        copyTextSmart(text);
+        var lines = [
+          '*INSPEÇÃO FINAL - ' + formatPeriodLabel() + '*',
+          '*' + (globalShift === 'ALL' ? 'TODOS OS TURNOS (A, B, C)' : 'TURNO ' + globalShift) + '* • _Roca Brasil_',
+          '',
+          '📦 *Volume Total:* ' + stats.totalPecas + ' peças',
+          '⚠️ *Total Defeitos:* ' + stats.totalDefeitos + ' (*' + formatPct(stats.taxaGeral) + '*)',
+          '',
+          '*Fechamento por Fundidor (Maior Defeito):*'
+        ];
+        stats.fundidorList.filter(function (f) { return f.totalDef > 0; }).forEach(function (f) {
+          var top = getFundidorTopDefect(f);
+          lines.push('• Fundidor ' + f.fundidor + ' — maior defeito: ' + top.code + ' (' + top.val + ' peças)');
+        });
+        copyTextSmart(lines.join('\n'));
       }
 
       function copyMoldWhatsApp() {
@@ -3666,12 +3876,48 @@
         return lines;
       }
 
+      function dataUrlToBlob(dataUrl) {
+        try {
+          var parts = dataUrl.split(',');
+          var mime = (parts[0].match(/:(.*?);/) || [])[1] || 'image/png';
+          var raw = atob(parts[1]);
+          var arr = new Uint8Array(raw.length);
+          for (var i = 0; i < raw.length; i++) arr[i] = raw.charCodeAt(i);
+          return new Blob([arr], { type: mime });
+        } catch (e) {
+          return null;
+        }
+      }
+
       function openImagePreviewModal(dataUrl, filename, badgeTitle, showToggleBtn) {
         document.getElementById('previewImg').src = dataUrl;
         var dl = document.getElementById('downloadImageLink');
-        dl.href = dataUrl;
+        var blob = dataUrlToBlob(dataUrl);
+        if (blob && URL && URL.createObjectURL) {
+          try {
+            var blobUrl = URL.createObjectURL(blob);
+            dl.href = blobUrl;
+            dl.dataset.blobUrl = blobUrl;
+          } catch (e) {
+            dl.href = dataUrl;
+          }
+        } else {
+          dl.href = dataUrl;
+        }
         dl.download = filename;
-        document.getElementById('imgModalBadgeTitle').textContent = badgeTitle;
+        dl.onclick = function (ev) {
+          if (isInAppBrowser && navigator.share && blob && typeof File !== 'undefined') {
+            ev.preventDefault();
+            try {
+              var file = new File([blob], filename, { type: 'image/png' });
+              if (navigator.canShare && navigator.canShare({ files: [file] })) {
+                navigator.share({ files: [file], title: badgeTitle }).catch(function () {});
+                return;
+              }
+            } catch (e) {}
+          }
+        };
+        document.getElementById('imgModalBadgeTitle').textContent = badgeTitle + (isWhatsAppWebView ? ' • WA' : '');
         document.getElementById('btnToggleModalView').classList.toggle('hidden', !showToggleBtn);
         document.getElementById('imageModal').classList.remove('hidden');
       }
@@ -3857,6 +4103,12 @@
               if (item.br > 0) tags.push(item.br + ' BR');
               if (item.dr > 0) tags.push(item.dr + ' DR');
               if (item.fa > 0) tags.push(item.fa + ' FA');
+              if (item.faPoco > 0) tags.push(item.faPoco + ' FA Poço');
+              if (item.faArgola > 0) tags.push(item.faArgola + ' FA Arg.');
+              if (item.faBase > 0) tags.push(item.faBase + ' FA Base');
+              if (item.faFrente > 0) tags.push(item.faFrente + ' FA Frente');
+              if (item.fd > 0) tags.push(item.fd + ' FD');
+              if (item.orDef > 0) tags.push(item.orDef + ' OR');
               var defTxt = tags.length ? def + ' (' + tags.join(', ') + ')' : String(def);
               var modShort = item.modelo === 'Saveiro Convencional' ? 'Sav. Conv.'
                 : (item.modelo === 'Parati Convencional' ? 'Par. Conv.' : (item.modelo || 'Saveiro'));
@@ -3869,6 +4121,12 @@
               if (item.br > 0) fTags.push(item.br + ' BR');
               if (item.dr > 0) fTags.push(item.dr + ' DR');
               if (item.fa > 0) fTags.push(item.fa + ' FA');
+              if (item.faPoco > 0) fTags.push(item.faPoco + ' FA Poço');
+              if (item.faArgola > 0) fTags.push(item.faArgola + ' FA Arg.');
+              if (item.faBase > 0) fTags.push(item.faBase + ' FA Base');
+              if (item.faFrente > 0) fTags.push(item.faFrente + ' FA Frente');
+              if (item.fd > 0) fTags.push(item.fd + ' FD');
+              if (item.orDef > 0) fTags.push(item.orDef + ' OR');
               var fDef = fTags.length ? item.totalDef + ' (' + fTags.join(', ') + ')' : String(item.totalDef);
               vals = [String(item.fundidor), 'T.' + item.turnosStr, String(item.pecas), fDef, formatPct(item.taxa)];
             }
@@ -4652,6 +4910,29 @@
         copyTextSmart(lines.join('\n'));
       }
 
+      function saveAndSyncInventario() {
+        persistAllLocalState();
+        var dEl = document.getElementById('invDateInput');
+        var sEl = document.getElementById('invShiftSelect');
+        var payload = {
+          data: dEl ? dEl.value : '2026-12-15',
+          turno: sEl ? sEl.value : 'C',
+          items: invItems,
+          updatedAt: Date.now()
+        };
+        updateSyncStatusUI('syncing');
+        fetchWithTimeout(FIREBASE_BASE_URL + '/inventario_seco.json', {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        }, 8000).then(function (r) {
+          if (!r.ok) throw new Error('HTTP ' + r.status);
+          updateSyncStatusUI('online');
+        }).catch(function () {
+          updateSyncStatusUI('offline');
+        });
+      }
+
       function initApp() {
         generateAppTouchIcon();
         loadAllLocalState();
@@ -4660,7 +4941,14 @@
         dateEnd = getTodayISO();
         quickRangeMode = 'custom';
         resetInspForm();
+        if (window.__rocaInvMeta) {
+          if (window.__rocaInvMeta.data && document.getElementById('invDateInput')) document.getElementById('invDateInput').value = window.__rocaInvMeta.data;
+          if (window.__rocaInvMeta.turno && document.getElementById('invShiftSelect')) document.getElementById('invShiftSelect').value = window.__rocaInvMeta.turno;
+        }
         renderAll();
+        if (isWhatsAppWebView) {
+          showToast('Modo WhatsApp ativo: tudo funciona local + nuvem.');
+        }
 
         syncAllWithFirebase(false);
         startSyncLoop();
@@ -4818,6 +5106,7 @@
             var refInp = document.getElementById('invRefInput');
             if (refInp) refInp.value = invSelectedRefs.join(', ');
             renderInvRefChips();
+            renderInvSelectedCards();
             return;
           }
 
@@ -4833,6 +5122,7 @@
           if (addShortcutBtn) {
             var val = parseInt(addShortcutBtn.getAttribute('data-inv-add'), 10) || 0;
             var inputEl = document.getElementById(invTarget === 'insp' ? 'invPolInput' : 'invNaoPolInput');
+            if (!inputEl) return;
             inputEl.value = Math.max(0, parseInt(inputEl.value, 10) || 0) + val;
             invHistory.push({ field: invTarget, value: val });
             showToast('+' + val + ' em ' + (invTarget === 'insp' ? 'Inspecionadas' : 'Não Inspecionadas'));
@@ -4843,8 +5133,31 @@
             var last = invHistory.pop();
             if (!last) { showToast('Nada para desfazer.'); return; }
             var elUndo = document.getElementById(last.field === 'insp' ? 'invPolInput' : 'invNaoPolInput');
+            if (!elUndo) return;
             elUndo.value = Math.max(0, (parseInt(elUndo.value, 10) || 0) - last.value);
             showToast('Desfeito -' + last.value);
+            return;
+          }
+
+          var cardStepBtn = target.closest('[data-inv-card-step]');
+          if (cardStepBtn) {
+            var csRef = cardStepBtn.getAttribute('data-inv-card-ref');
+            var csField = cardStepBtn.getAttribute('data-inv-card-field');
+            var csDelta = parseInt(cardStepBtn.getAttribute('data-inv-card-step'), 10) || 0;
+            if (!invSelectedValues[csRef]) invSelectedValues[csRef] = { polidas: 0, naoPolidas: 0 };
+            invSelectedValues[csRef][csField] = Math.max(0, (parseInt(invSelectedValues[csRef][csField], 10) || 0) + csDelta);
+            renderInvSelectedCards();
+            return;
+          }
+
+          var cardAddBtn = target.closest('[data-inv-card-add]');
+          if (cardAddBtn) {
+            var caRef = cardAddBtn.getAttribute('data-inv-card-ref');
+            var caField = cardAddBtn.getAttribute('data-inv-card-field');
+            var caVal = parseInt(cardAddBtn.getAttribute('data-inv-card-add'), 10) || 0;
+            if (!invSelectedValues[caRef]) invSelectedValues[caRef] = { polidas: 0, naoPolidas: 0 };
+            invSelectedValues[caRef][caField] = Math.max(0, (parseInt(invSelectedValues[caRef][caField], 10) || 0) + caVal);
+            renderInvSelectedCards();
             return;
           }
 
@@ -4853,24 +5166,32 @@
             var targetRefs = invSelectedRefs.length > 0
               ? invSelectedRefs.slice()
               : (rawInput ? rawInput.split(',').map(function (s) { return s.trim(); }).filter(Boolean) : ['BACIA ACOP SAVEIRO']);
-            var pol = Math.max(0, parseInt(document.getElementById('invPolInput').value, 10) || 0);
-            var naoPol = Math.max(0, parseInt(document.getElementById('invNaoPolInput').value, 10) || 0);
+            var polEl = document.getElementById('invPolInput');
+            var naoPolEl = document.getElementById('invNaoPolInput');
+            var pol = polEl ? Math.max(0, parseInt(polEl.value, 10) || 0) : 0;
+            var naoPol = naoPolEl ? Math.max(0, parseInt(naoPolEl.value, 10) || 0) : 0;
             targetRefs.forEach(function (ref, i) {
+              var cardV = invSelectedValues[ref];
+              var usePol = cardV ? (Number(cardV.polidas) || 0) : pol;
+              var useNao = cardV ? (Number(cardV.naoPolidas) || 0) : naoPol;
               var existing = invItems.find(function (x) { return x.ref.toLowerCase() === ref.toLowerCase(); });
               if (existing) {
-                existing.polidas = (Number(existing.polidas) || 0) + pol;
-                existing.naoPolidas = (Number(existing.naoPolidas) || 0) + naoPol;
+                existing.polidas = (Number(existing.polidas) || 0) + usePol;
+                existing.naoPolidas = (Number(existing.naoPolidas) || 0) + useNao;
               } else {
-                invItems.unshift({ id: 'inv_' + Date.now() + '_' + i, ref: ref, polidas: pol, naoPolidas: naoPol });
+                invItems.unshift({ id: 'inv_' + Date.now() + '_' + i, ref: ref, polidas: usePol, naoPolidas: useNao });
               }
             });
+            invSelectedValues = {};
             invSelectedRefs = [];
             invHistory = [];
-            document.getElementById('invRefInput').value = '';
-            document.getElementById('invPolInput').value = '0';
-            document.getElementById('invNaoPolInput').value = '0';
+            var refInpReset = document.getElementById('invRefInput');
+            if (refInpReset) refInpReset.value = '';
+            if (polEl) polEl.value = '0';
+            if (naoPolEl) naoPolEl.value = '0';
+            saveAndSyncInventario();
             renderInventarioModule();
-            showToast('Lançamento somado em ' + targetRefs.length + (targetRefs.length === 1 ? ' referência!' : ' referências!'));
+            showToast('Lançamento salvo (' + targetRefs.length + (targetRefs.length === 1 ? ' referência)!' : ' referências)!'));
             return;
           }
 
@@ -4878,6 +5199,7 @@
           if (delInvBtn) {
             var idDel = delInvBtn.getAttribute('data-del-inv');
             invItems = invItems.filter(function (x) { return x.id !== idDel; });
+            saveAndSyncInventario();
             renderInventarioModule();
             showToast('Referência removida.');
             return;
@@ -4886,6 +5208,13 @@
 
         document.addEventListener('input', function (e) {
           var target = e.target;
+          if (target && target.hasAttribute('data-inv-card-input')) {
+            var ciRef = target.getAttribute('data-inv-card-ref');
+            var ciField = target.getAttribute('data-inv-card-field');
+            if (!invSelectedValues[ciRef]) invSelectedValues[ciRef] = { polidas: 0, naoPolidas: 0 };
+            invSelectedValues[ciRef][ciField] = Math.max(0, parseInt(target.value, 10) || 0);
+            return;
+          }
           if (target && target.hasAttribute('data-mold-direct')) {
             var field = target.getAttribute('data-mold-direct');
             var val = parseInt(target.value, 10);
@@ -4902,6 +5231,8 @@
         document.getElementById('globalDateStart').addEventListener('change', function (e) { dateStart = e.target.value; quickRangeMode = 'custom'; renderAll(); });
         document.getElementById('globalDateEnd').addEventListener('change', function (e) { dateEnd = e.target.value; quickRangeMode = 'custom'; if (dateEnd) moldLaunchDate = dateEnd; renderAll(); });
         document.getElementById('inputBaseMolds').addEventListener('input', renderMoldesModule);
+        document.getElementById('invDateInput').addEventListener('change', function () { saveAndSyncInventario(); renderInventarioModule(); });
+        document.getElementById('invShiftSelect').addEventListener('change', function () { saveAndSyncInventario(); renderInventarioModule(); });
         document.getElementById('btnManualSync').addEventListener('click', function () { syncAllWithFirebase(true); });
         document.getElementById('btnInspCopyWpp').addEventListener('click', copyInspWhatsApp);
         document.getElementById('btnMoldCopyWpp').addEventListener('click', copyMoldWhatsApp);
